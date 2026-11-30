@@ -13,7 +13,7 @@
 | Screen designs | Stitch project `13706398669649661414`; PNG exports to be placed in `docs/designs/` (one file per screen ID); design tokens in `docs/DESIGN.md`; designs for S1–S7, A1 and A2 were shown in chat on 6 Nov 2026 and must be saved as PNG files before Phase 1 (Section 18 #28) |
 | Plan version | v1.1 |
 | Repository | github.com/NyikoVumani/ConnectTransit-SA |
-| Status | Waiting on open items in Section 18 (see "Starts when" in each phase) |
+| Status | Phases 1 to 9 built and merged; Phase 10 (release) not started |
 | Last updated | 6 Nov 2026 |
 
 ---
@@ -1515,7 +1515,7 @@ All tests in this phase are pgTAP tests in `supabase/tests/`.
 | 58 | Oversight organization | Phase 2 | The "Other/Unregistered" row has type 'Taxi' (the type check has no "Other") and `is_oversight = true`; only System Admins see its reports. Unverified organizations can exist only as the oversight row. | Decided |
 | 59 | `delete_account_data(uuid)` | Phase 2 | New database function, service role only. The Phase 3 `delete-account` Edge Function calls it, then deletes the Auth user. Open evidence requests on the person's reports become `cancelled`. | Decided |
 | 60 | Seed accounts | Phase 2 | All six seed accounts have a valid test ID number (needed by T-SEC-2a). `seed.sql` gives them unusable passwords; `scripts/seed-storage.mts` sets real ones and refuses to run against a non-local URL. | Decided |
-| 61 | How Phase 2 was tested | Phase 2 | pgTAP was run against vanilla PostgreSQL 16 because Docker is unavailable here (see #53). Roles, `auth.users`, `storage` and `pg_cron` were stand-ins. Real `supabase db reset` and `supabase test db` must be run on the human's machine; differences (for example storage policies or pg_cron on the real stack) may show up there. | **Open: run on the human's machine** |
+| 61 | How Phase 2 was tested | Phase 2 | pgTAP was run against vanilla PostgreSQL 16 because Docker is unavailable here (see #53). Roles, `auth.users`, `storage` and `pg_cron` were stand-ins. **Update 10 Nov 2026: the human ran both on a real local Supabase stack; 397 / 397 assertions in 18 files pass (the only failure, `130_storage`, was Supabase's storage delete-protection trigger and was fixed).** Original note: real `supabase db reset` and `supabase test db` must be run on the human's machine; differences (for example storage policies or pg_cron on the real stack) may show up there. | **Open: run on the human's machine** |
 
 ---
 
