@@ -2,6 +2,27 @@
 
 South African commuter incident reporting platform.
 
+## What the app does
+
+- **Commuters (Android app):** sign up with email or phone and a South African ID number (16+), report a transport incident with plate, category, description, photos and voice notes (works offline, drafts are saved and retried), track their cases and see the admin's decision, answer evidence requests from admins, search a plate for public case outcomes, and trigger a **Silent SOS** (3 taps in 2.5 s) that shares live location with SAPS every 10 seconds until stopped.
+- **Transport admins (web):** see their organisation's reports with the reporter's identity masked ("Anonymized Commuter"), decide cases with a reason, request more evidence.
+- **SAPS (web):** queue of severe reports escalated automatically, acknowledge cases, and a live map of active SOS sessions.
+- **System admin (web):** manage organisations and admin accounts, tag reports for oversight.
+- **Backend (Supabase):** 8 migrations, row-level security on every table and bucket, views that hide commuter identity, Edge Functions for push/SMS dispatch, SAPS webhook with retries, SOS start, and admin creation. POPIA retention rules (SAPS copy removed 12 months after account deletion).
+
+## Status: built and unfinished
+
+Built and merged (Phases 1 to 9): database and security, sign-up and login, reporting, case tracking and evidence replies, admin portal, SAPS and System Admin portals, Silent SOS, POPIA and privacy checks.
+
+**Tested automatically:** 289 mobile tests, 119 web tests, 397 database assertions in 18 files (`npx supabase test db` on a real local Supabase stack), TypeScript and ESLint clean, secretlint clean.
+
+**Not finished or not verified yet:**
+- Phase 10 (release): no hosted Supabase project, signed APK or Vercel deployment yet; the app runs against local Supabase.
+- Integration tests (`npm run test:integration`), Maestro phone flows and Playwright web flows are written but have not all been run against a real stack.
+- No real SMS or SAPS endpoint: Clickatell keys and the SAPS webhook are placeholders (a mock SAPS endpoint is in `scripts/mock-saps.ts`).
+- Background SOS location, biometrics, push and SMS need a development build on a real device; Expo Go cannot run them.
+- Manual checks (3-second load, SOS timing on mobile data, GPS removal from photos) are not done.
+
 ## Stack
 
 - **Commuter app:** React Native + Expo (SDK 58), Expo Router, NativeWind
@@ -24,12 +45,13 @@ cp .env.example .env
 # Fill in the values from `npx supabase status` after starting the backend
 ```
 
-2. Install dependencies:
+2. Install dependencies (a clean `npm ci` works in all three places):
 ```sh
-npm install
-cd mobile && npm install && cd ..
-cd web && npm install && cd ..
+npm ci
+cd mobile && npm ci && cd ..
+cd web && npm ci && cd ..
 ```
+`mobile/.npmrc` and `web/.npmrc` set `legacy-peer-deps=true`. This is deliberate: `expo-router` and the Babel 8 presets declare optional peer ranges that newer packages do not satisfy, and without it npm stops with an ERESOLVE version conflict.
 
 3. Start the local backend:
 ```sh
@@ -70,7 +92,7 @@ cd web && npm run dev                # web portals (http://localhost:3000)
 
 ```sh
 npx supabase db reset
-npx tsx --env-file=.env scripts/seed-storage.mts
+npm run seed:storage
 ```
 
 | Role | Email | Password |
