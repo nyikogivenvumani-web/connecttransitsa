@@ -1,6 +1,30 @@
 # ConnectTransit SA
 
+[![CI](https://github.com/nyikogivenvumani-web/connecttransitsa/actions/workflows/ci.yml/badge.svg)](https://github.com/nyikogivenvumani-web/connecttransitsa/actions/workflows/ci.yml)
+
 South African commuter incident reporting platform.
+
+## Live links
+
+| What | Link |
+|------|------|
+| Web portals (Admin, SAPS, System Admin) | Not deployed yet (Phase 10) |
+| Android preview APK | Not published yet (Phase 10) |
+| Source | https://github.com/nyikogivenvumani-web/connecttransitsa |
+
+## Screens
+
+These are the screen designs that the app is built from (`docs/DESIGN.md`, Section 7 of the plan). Screenshots of the running app will be added once it is deployed.
+
+| Sign in (S1) | Home and SOS (S2) | Report incident (S3) |
+|:---:|:---:|:---:|
+| <img src="docs/designs/S1.png" width="220" alt="Sign in screen"> | <img src="docs/designs/S2.png" width="220" alt="Home dashboard"> | <img src="docs/designs/S3.png" width="220" alt="Report incident form"> |
+| **Case tracker (S4)** | **Settings (S5)** | **Report sent (S7)** |
+| <img src="docs/designs/S4.png" width="220" alt="Case tracker"> | <img src="docs/designs/S5.png" width="220" alt="Settings and profile"> | <img src="docs/designs/S7.png" width="220" alt="Report success"> |
+
+| Admin case dashboard (A1) | Admin case resolution (A2) |
+|:---:|:---:|
+| <img src="docs/designs/A1.png" width="420" alt="Admin case dashboard"> | <img src="docs/designs/A2.png" width="420" alt="Admin case resolution"> |
 
 ## What the app does
 
@@ -84,6 +108,8 @@ cd web && npm run dev                # web portals (http://localhost:3000)
 | `maestro test mobile/.maestro/` | Mobile E2E (needs emulator + dev build) |
 | `cd web && npx playwright test` | Web E2E |
 | `npm run check` | Full check: lint + typecheck + all unit/component/db/integration tests |
+
+**CI:** `.github/workflows/ci.yml` runs on every pull request and every push to `main`: lint, typecheck and unit/component tests for `mobile/` and `web/`, a secret scan, and the pgTAP database tests on a Supabase stack started inside the runner.
 
 ## Test accounts (after seed)
 
