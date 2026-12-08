@@ -36,7 +36,10 @@ update auth.users set
   email_change_token_current = coalesce(email_change_token_current, ''),
   phone_change = coalesce(phone_change, ''),
   phone_change_token = coalesce(phone_change_token, ''),
-  reauthentication_token = coalesce(reauthentication_token, '');
+  reauthentication_token = coalesce(reauthentication_token, ''),
+  -- Hosted Auth cannot load a user whose created_at or updated_at is NULL ("Database error loading user").
+  created_at = coalesce(created_at, now()),
+  updated_at = coalesce(updated_at, now());
 
 insert into public.org_admins (user_id, organization_id) values
   ('00000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001'),

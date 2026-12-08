@@ -1,5 +1,6 @@
-// Dev only. Run after `npx supabase db reset`: sets real passwords on the seed accounts and uploads the seed evidence photo.
+// Run after `npx supabase db reset`: sets real passwords on the seed accounts and uploads the seed evidence photo.
 // Needs SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SEED_TEST_PASSWORD in .env. Never commit real values.
+// Local projects only, unless ALLOW_HOSTED_SEED=yes is set (used once for the hosted demo project).
 import { createClient } from '@supabase/supabase-js';
 
 const url = process.env.SUPABASE_URL;
@@ -9,8 +10,9 @@ if (!url || !key || !password) {
   console.error('Missing SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY or SEED_TEST_PASSWORD in .env');
   process.exit(1);
 }
-if (!/^https?:\/\/(127\.0\.0\.1|localhost)/.test(url)) {
-  console.error('Refusing to seed a non-local Supabase project: ' + url);
+const isLocal = /^https?:\/\/(127\.0\.0\.1|localhost)/.test(url);
+if (!isLocal && process.env.ALLOW_HOSTED_SEED !== 'yes') {
+  console.error('Refusing to seed a non-local Supabase project: ' + url + ' (set ALLOW_HOSTED_SEED=yes to allow it)');
   process.exit(1);
 }
 const admin = createClient(url, key, { auth: { persistSession: false } });
